@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>국악 가락 학습 프로그램</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f7f3e8;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      margin-bottom: 10px;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+    }
+    .pattern {
+      font-size: 24px;
+      margin: 20px 0;
+      padding: 10px;
+      background: #fff;
+      border-radius: 10px;
+      display: inline-block;
+    }
+    button {
+      margin: 5px;
+      padding: 15px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #5c7c5c;
+      color: white;
+    }
+    button:hover {
+      background: #3f5a3f;
+    }
+    .controls {
+      margin-top: 20px;
+    }
+    .output {
+      margin-top: 20px;
+      font-size: 20px;
+      min-height: 40px;
+      padding: 10px;
+      background: #fff;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>국악 가락 따라하기</h1>
+    <p>버튼을 눌러 국악 리듬을 만들어 보세요!</p>
+
+    <div class="pattern" id="patternDisplay">장단: -</div>
+
+    <div class="controls">
+      <button onclick="addBeat('덩')">덩</button>
+      <button onclick="addBeat('덕')">덕</button>
+      <button onclick="addBeat('쿵')">쿵</button>
+      <button onclick="addBeat('기')">기</button>
+      <button onclick="clearPattern()">초기화</button>
+    </div>
+
+    <div class="output" id="output"></div>
+
+    <script>
+      let pattern = [];
+
+      function addBeat(beat) {
+        pattern.push(beat);
+        updateDisplay();
+      }
+
+      function clearPattern() {
+        pattern = [];
+        updateDisplay();
+      }
+
+      function updateDisplay() {
+        document.getElementById('patternDisplay').innerText =
+          '장단: ' + (pattern.length ? pattern.join(' - ') : '-');
+
+        document.getElementById('output').innerText =
+          '현재 리듬: ' + pattern.join(' ');
+      }
+    </script>
+  </div>
+</body>
+</html>
